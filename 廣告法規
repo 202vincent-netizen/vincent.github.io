@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>廣告法規 45 題全輯測驗</title>
+    <style>
+        body { font-family: "Microsoft JhengHei", sans-serif; background-color: #f4f7f6; padding: 20px; color: #333; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; }
+        .question { margin-bottom: 25px; padding: 15px; border-left: 5px solid #3498db; background: #fafafa; }
+        .options { margin-top: 10px; }
+        .btn-check { margin-top: 20px; width: 100%; padding: 15px; background: #27ae60; color: white; border: none; border-radius: 5px; font-size: 1.1em; cursor: pointer; }
+        .result { margin-top: 20px; font-size: 1.5em; text-align: center; font-weight: bold; color: #e67e22; }
+        .note { font-size: 0.9em; color: #7f8c8d; margin-top: 5px; display: none; }
+        label { cursor: pointer; margin-right: 20px; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>廣告法規：是非題 45 題挑戰</h1>
+    <p style="text-align: center;">加油，偉辰！祝你考試順利！</p>
+    <div id="quiz"></div>
+    <button class="btn-check" onclick="showResults()">交卷看總分</button>
+    <div id="result-display" class="result"></div>
+</div>
+
+<script>
+const questions = [
+    {q: "法律是具國家強制力的社會規範。", a: "O", n: "法律以國家力量為後盾。"},
+    {q: "廣義的法律包括道德、宗教、習俗、倫理等未經制定的規範。", a: "O", n: "廣義包含社會成員共同遵守之準則。"},
+    {q: "憲法為國家根本大法，其法律位階最高。", a: "O", n: "位階最高，下位法不可牴觸。"},
+    {q: "命令得與法律或憲法內容牴觸。", a: "X", n: "下位法不得牴觸上位法（法律優位原則）。"},
+    {q: "公平交易法主要在規範市場競爭秩序，防止壟斷或不正當競爭。", a: "O", n: "旨在維護交易秩序。"},
+    {q: "消費者保護法是以保護企業經營者利益為主要目的。", a: "X", n: "消保法核心在於保護消費者權益。"},
+    {q: "「廣電三法」包含廣播電視法、有線廣電、衛星廣電。", a: "O", n: "傳播法規三大支柱。"},
+    {q: "NCC 是「國家通訊傳播委員會」的英文縮寫。", a: "O", n: "為獨立行政機關。"},
+    {q: "我國目前訂有單一之「廣告法」來統籌規範所有廣告行為。", a: "X", n: "廣告法規散見於公平法、消保法、廣電法中。"},
+    {q: "數位服務法（DSA）是由歐盟（EU）所制定的數位監管規範。", a: "O", n: "歐盟 2022 年通過的重要法案。"},
+    {q: "DSA 要求平臺必須提供研究人員近用公開數據資料。", a: "O", n: "講義 203 頁：提高透明度。"},
+    {q: "DSA 要求平臺必須公布其審核內容決策與風險管理透明度報告。", a: "O", n: "講義 203 頁：包含外部獨立審核。"},
+    {q: "定型化契約條款如有疑義，應為有利於企業經營者之解釋。", a: "X", n: "消保法規定應為有利於「消費者」之解釋。"},
+    {q: "通訊交易之消費者得於收受商品後 7 日內，行使無條件解除權。", a: "O", n: "七天鑑賞期保障。"},
+    {q: "消費者在 7 日內解約時，必須詳細說明理由並經企業同意。", a: "X", n: "行使鑑賞期解約「無須說明理由」。"},
+    {q: "薦證者（代言人）若明知廣告不實仍為薦證，不須負任何賠償責任。", a: "X", n: "若明知或可得而知不實，需負連帶責任。"},
+    {q: "「虛偽不實或引人錯誤」是判定廣告不實的核心法律標準。", a: "O", n: "公平交易法第 21 條之核心。"},
+    {q: "置入性行銷應在節目中或結束時，明顯標示贊助者名稱或商標。", a: "O", n: "強調「識別性」原則。"},
+    {q: "節目與廣告應能明顯辨認，避免混淆，此為廣告的基本原則。", a: "O", n: "區隔原則，防止欺瞞。"},
+    {q: "為了兒少保護，電視節目必須依照內容實施分級制度。", a: "O", n: "區分為普、護、輔、限。"},
+    {q: "廣告媒體業若明知廣告不實仍刊登，應與廣告主負連帶賠償責任。", a: "O", n: "媒體具有查證與把關義務。"},
+    {q: "政治與選舉廣告不受任何廣告法規或法律規範。", a: "X", n: "受選罷法及相關廣告規範。"},
+    {q: "公平交易委員會是公平交易法的中央行政主管機關。", a: "O", n: "負責處理廣告不實、聯合行為等。"},
+    {q: "消保法定義的消費關係，指消費者與企業經營者間發生的法律關係。", a: "O", n: "此為消保法適用範疇。"},
+    {q: "法律之制定應經立法院三讀通過，並由總統公布。", a: "O", n: "標準法定程序。"},
+    {q: "法律優位原則是指行政行為不得違背現行法律。", a: "O", n: "法律位階高於行政處分。"},
+    {q: "法律保留原則是指凡涉及人民權利義務之重要事項，應以法律定之。", a: "O", n: "重要事項不能只靠行政命令。"},
+    {q: "民法以「私法自治」與「契約自由」為基本精神。", a: "O", n: "尊重當事人之意願。"},
+    {q: "誠實信用原則在法律實務中常被稱為「帝王條款」。", a: "O", n: "民法第 148 條核心概念。"},
+    {q: "廣告法規存在的主要目的之一，是為了幫助政府增加稅收。", a: "X", n: "目的在於保護公平競爭與權益。"},
+    {q: "比較廣告只要內容真實且不惡意攻擊，原則上為法所允許。", a: "O", n: "只要真實、可查證就不違法。"},
+    {q: "若廣告提及「第一名」、「唯一」等詞彙，必須有客觀數據證明。", a: "O", n: "否則構成引人錯誤之不實。"},
+    {q: "廣告不實的認定標準中，包含考慮「一般大眾之認知」。", a: "O", n: "以普通消費者的標準來看。"},
+    {q: "公平交易法除了規範廣告，也禁止獨佔、結合及聯合行為。", a: "O", n: "全面維護市場競爭。"},
+    {q: "目前在台灣，加熱菸與電子煙的廣告是受到嚴格禁止的。", a: "O", n: "菸害防制法明文禁止。"},
+    {q: "處方藥品得於電視等大眾媒體進行一般廣告。", a: "X", n: "僅限在專業刊物，大眾媒介禁止。"},
+    {q: "酒類廣告應明顯標示「飲酒過量，有害健康」或相關警語。", a: "O", n: "菸酒管理法之要求。"},
+    {q: "房地產廣告中若對周邊環境有虛假描述，亦構成不實。", a: "O", n: "內容需與事實相符。"},
+    {q: "網路購物雖無實體店面，但仍全面適用消保法之相關規定。", a: "O", n: "屬於通訊交易的一種。"},
+    {q: "「廣告代理業」是指受委託製作、設計廣告企劃之事業。", a: "O", n: "專業分工之法律定義。"},
+    {q: "廣播電視廣告的時間長度與次數，受到比例限制。", a: "O", n: "防止廣告塞滿節目時間。"},
+    {q: "在兒童節目播映期間，法律禁止播映影響身心之廣告。", a: "O", n: "保護未成年人身心健康。"},
+    {q: "食品廣告依法絕對不得宣稱具有「醫療效能」。", a: "O", n: "宣稱療效違法且有重罰。"},
+    {q: "藥事法規對於藥物廣告採取「事前審查」制度。", a: "O", n: "刊登前需核准（字號）。"},
+    {q: "廣告若侵害他人著作權，僅受著作權法保護，與廣告法規無關。", a: "X", n: "內容合法性亦為廣告監管範疇。"}
+];
+
+// 打亂題目
+questions.sort(() => Math.random() - 0.5);
+
+const quizContainer = document.getElementById('quiz');
+questions.forEach((item, index) => {
+    quizContainer.innerHTML += `
+        <div class="question" id="q-block-${index}">
+            <p><strong>第 ${index + 1} 題：</strong> ${item.q}</p>
+            <div class="options">
+                <label><input type="radio" name="q${index}" value="O"> ○ 正確</label>
+                <label><input type="radio" name="q${index}" value="X"> ✕ 錯誤</label>
+            </div>
+            <p class="note" id="note-${index}">解析：${item.n}</p>
+        </div>
+    `;
+});
+
+function showResults() {
+    let score = 0;
+    questions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const block = document.getElementById(`q-block-${index}`);
+        const note = document.getElementById(`note-${index}`);
+        
+        note.style.display = "block"; // 顯示所有解析
+        
+        if (selected && selected.value === item.a) {
+            score++;
+            block.style.background = "#e8f5e9";
+        } else {
+            block.style.background = "#ffebee";
+        }
+    });
+    
+    document.getElementById('result-display').innerText = `測驗結束！總分：${score} / ${questions.length}`;
+    window.scrollTo(0, document.body.scrollHeight);
+}
+</script>
+</body>
+</html>
